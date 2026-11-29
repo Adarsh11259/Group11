@@ -58,15 +58,17 @@ def run_one(model: str, task: str, attempt: int, prefix: str, max_iter: int) -> 
             err = "unparseable output"
     elif p.returncode != 0:
         err = p.stderr.strip()[:300]
+    # A run that crashed or hit an API error (err is set) says nothing about the
+    # model's skill, so it is marked invalid and is not counted as a failure.
     return {"model": model, "task": task, "attempt": attempt,
-            "solved": result is True, "error": err}
+            "solved": result is True, "error": err, "valid": not err}
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--tasks", required=True)
     ap.add_argument("--models", nargs="+", required=True)
-    ap.add_argument("--attempts", type=int, default=3)
+    ap.add_argument("--attempts", type=int, default=1)  # our experiment is pass@1
     ap.add_argument("--jobs", type=int, default=2)
     ap.add_argument("--max-iterations", type=int, default=100)
     ap.add_argument("--run-prefix", default="sub")
@@ -93,7 +95,11 @@ def main() -> None:
     rows = [json.loads(l) for l in RESULTS.read_text().splitlines() if l.strip()]
     for m in a.models:
         solved = {r["task"] for r in rows if r["model"] == m and r["solved"]}
-        print(f"{m}: pass@{a.attempts} = {len(solved)}/{len(tasks)}")
+        # tasks whose runs errored out are reported separately, not counted as failures
+        bad = {r["task"] for r in rows
+               if r["model"] == m and not r.get("valid", True)} - solved
+        print(f"{m}: pass@{a.attempts} = {len(solved)}/{len(tasks)} "
+              f"({len(bad)} task(s) had errored runs)")
 
 
 if __name__ == "__main__":
