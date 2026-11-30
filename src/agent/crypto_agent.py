@@ -82,6 +82,8 @@ class CryptoAgent:
         self._init_model()
         
     def _init_model(self) -> None:
+        # Group 11 addition: models with `client: "openrouter"` in config/model.yaml use
+        # our OpenRouter client; every other model uses the authors' MODEL_MAP.
         if self.model_config.get("client") == "openrouter":
             from src.model.openrouter import OpenRouterModel
             model_cls = OpenRouterModel

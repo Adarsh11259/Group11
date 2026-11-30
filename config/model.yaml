@@ -112,6 +112,8 @@ doubao-seed-1.6-thinking:
 
 
 
+# --- Group 11 additions: free models served through OpenRouter (see src/model/openrouter.py) ---
+# deployment = the OpenRouter model slug; the API key is read from OPENROUTER_API_KEY in .env
 nemotron-ultra:
   client: "openrouter"
   model_name: "nemotron-ultra"

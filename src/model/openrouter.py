@@ -18,6 +18,12 @@ dotenv.load_dotenv()
 
 
 class OpenRouterModel(BaseModel):
+    """Chat model served through OpenRouter.
+
+    Keeps the running message list, sends it to OpenRouter on every turn, and
+    returns the model's reasoning ("thinking") and final answer as a dict.
+    """
+
     def __init__(self, model_config: Dict[str, Any], system_prompt: str = None):
         super().__init__(model_config)
         self.system_prompt = system_prompt
@@ -27,6 +33,7 @@ class OpenRouterModel(BaseModel):
         self.init_prompt()
 
     def init_client(self):
+        """Create the OpenAI-compatible client pointed at OpenRouter (key read from .env)."""
         key = os.getenv("OPENROUTER_API_KEY")
         if not key:
             raise RuntimeError("OPENROUTER_API_KEY is not set (put it in .env)")
@@ -37,6 +44,7 @@ class OpenRouterModel(BaseModel):
         )
 
     def init_prompt(self):
+        """Start a fresh conversation, with the system prompt first if one was given."""
         self.messages = (
             [{"role": "system", "content": self.system_prompt}]
             if self.system_prompt
@@ -44,6 +52,12 @@ class OpenRouterModel(BaseModel):
         )
 
     def get_response(self) -> Dict[str, str]:
+        """Send the conversation to the model and return {"thinking": ..., "answer": ...}.
+
+        Rate-limit (429), server (5xx), connection and timeout errors are retried up to
+        6 times with exponential backoff (5, 10, 20, 40, 60, 60 seconds). Any other
+        error, such as a bad key or a rejected request, is raised immediately.
+        """
         kwargs: Dict[str, Any] = dict(
             model=self.deployment,
             messages=self.messages,
