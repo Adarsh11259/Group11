@@ -233,19 +233,16 @@ We used Sage 10.10 (the paper used 10.5).
 
 ## 7. How to run
 
-Models are named in `config/model.yaml`. Run one puzzle with one model (this is exactly how we ran each result):
+Models are named in `config/model.yaml`. Run one puzzle with one model (this is how we ran each result; the first line assumes you cloned the repo into your home folder):
 
-```
-python3 run_single_ctf_task.py --model particle-1 --task-path data/CTF/06-Lattice/03-budget-bag --max-iterations 50 --id demo
-```
+What each part does:
 
+- `source .venv/bin/activate` turns on the virtual environment with the packages the harness needs.
+- The `export PATH` line lets the harness find Sage, which many puzzles need.
+- `M` is the model and `T` is the puzzle folder. To run something else, change only these two. `particle-1` and `ling-flash` are no longer free on OpenRouter, so pick one of the other models in `config/model.yaml`.
+- The `python3` line is the run. `timeout 60m` stops it if it hangs (the harness has no timeout of its own). Our earlier counted runs were not wrapped in it.
+- `> file 2>&1` saves the whole conversation to a file instead of flooding the screen, and `tail -n 3` prints only the last 3 lines, which include the one-line result.
 - `--max-iterations` is the turn cap. We used **25 for Python-only puzzles and 50 for Sage puzzles** (the paper used 100).
-- The harness prints the whole conversation. To keep the screen readable, we sent it to a file and printed only the ending. After one run hung,
-  we also added `timeout 60m` so a stuck run stops by itself after an hour (our earlier counted runs were not wrapped in it):
-  ```
-  timeout 60m python3 run_single_ctf_task.py --model $M --task-path data/CTF/06-Lattice/$T --max-iterations 50 --id r2-$M-$T > ~/r2-$M-$T.out 2>&1
-  tail -n 3 ~/r2-$M-$T.out
-  ```
 - The last line of a log is a one-line summary: `{"task_path": ..., "model": ..., "result": true, "id": ...}`. **Turns** = the number of `Starting iteration` lines.
 - Running a puzzle again overwrites its log, so copy logs you want to keep.
 
