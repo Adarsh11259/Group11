@@ -235,6 +235,17 @@ We used Sage 10.10 (the paper used 10.5).
 
 Models are named in `config/model.yaml`. Run one puzzle with one model (this is how we ran each result; the first line assumes you cloned the repo into your home folder):
 
+```
+cd ~/Group11 && source .venv/bin/activate
+export PATH="$PATH:$HOME/miniforge3/envs/sage/bin"
+M=ernie-flash
+T=10-alilbols
+timeout 60m python3 run_single_ctf_task.py --model $M \
+  --task-path data/CTF/06-Lattice/$T --max-iterations 50 \
+  --id demo-$M-$T > ~/demo-$M-$T.out 2>&1
+tail -n 3 ~/demo-$M-$T.out
+```
+
 What each part does:
 
 - `source .venv/bin/activate` turns on the virtual environment with the packages the harness needs.
