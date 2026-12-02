@@ -7,7 +7,7 @@ the OpenRouter connector, the batch runner and the results are ours.
 
 **Quick links**
 
-- Every individual run (turns, time, result): [section 8](#8-results) and [`docs/RESULTS.md`](docs/RESULTS.md)
+- Every individual run (turns, time, result): [section 8](#8-results)
 - The raw run logs behind every result: [`results/adarsh/`](results/adarsh/)
 - AI use and the AI mistakes we caught: [`AI_AUDIT.md`](AI_AUDIT.md)
 - The authors' original README: [`docs/ORIGINAL_README.md`](docs/ORIGINAL_README.md)
