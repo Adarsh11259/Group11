@@ -347,8 +347,7 @@ and ernie-flash on prove-it (1 h 04 min). None of it was quick to test, and each
 
 ### 8.5 Runs not in the headline comparison
 
-<details>
-<summary>Click to open: other models, two extra puzzles, and every invalid run</summary>
+These runs are not part of the headline numbers above, but they were all run and are listed here: other models, two extra puzzles and every invalid run.
 
 **Other models we tried (not consistent enough for the main results).** Valid runs only:
 
@@ -382,7 +381,6 @@ and ernie-flash on prove-it (1 h 04 min). None of it was quick to test, and each
 | Random-Shuffling-Algorithm | particle-1 | Provider 429 on turn 1; same reason | 1 |
 | (a batch of 10) | particle-1, ernie-flash | Crashed with `No module named 'openai'` before reaching any model, because the Python virtual environment was not active. No API calls were made | 0 |
 
-</details>
 
 ## 9. Our analysis
 
